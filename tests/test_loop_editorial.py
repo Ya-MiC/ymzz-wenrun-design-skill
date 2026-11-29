@@ -60,6 +60,10 @@ class LoopEditorialTest(unittest.TestCase):
             for a, b in zip(vals, vals[1:]):
                 self.assertGreaterEqual(b - a, 4, (a, b))
 
+    def test_page_size_caps_documented(self):
+        self.assertIn("長頁面（官網、產品頁、說明頁）最多 6 種字號", DOC)
+        self.assertIn("工具型單屏介面（App、後台、面板）仍最多 4 種", DOC)
+
     def test_spacing_grid_layer_present(self):
         self.assertIn("ludi 4px grid snap", CSS)
         self.assertIn("round(nearest,", CSS)
