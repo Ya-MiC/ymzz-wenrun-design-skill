@@ -52,10 +52,11 @@ Follow this order when sources disagree. Do not collapse a disagreement into one
 6. Keep one family on one surface. If two zones are required, separate them with neutrals. Do not blend 雲箋 into 陶土.
 7. Set type from the token, not from a generic substitute: `"Noto Sans SC Variable", "Noto Sans SC", system-ui, sans-serif`. Body `14px`, line-height `1.7`, `tabular-nums`. The mobile long-form token is `15px`; the prose range `15–16px` is the document sentence, not a second token. Dark mode shifts variable-font weight by `-40`.
 8. For a product surface, follow `references/product-playbook.md` and `references/product-recipes.md`. Nickname first. No typed paths. Numbers and cards open their detail. Sidebar, breadcrumbs, and `Cmd/Ctrl+K` are the bar. 稟冊 v0.21 has the nickname screen and the sidebar. It does not yet have breadcrumbs, a command palette, or clickable report numbers. Do not describe those gaps as finished.
-9. For UI on web, desktop, or mobile, also follow `references/interaction-and-states.md` and `references/frontend.md`. Cover loading, empty, error, offline, permission, partial success, cancel, and recovery. Keep keyboard, pointer, and touch able to finish the task. On a phone, do not copy the v0.21 sticky `100vh` sidebar.
-10. For a backend or adapter, follow `references/backend-contracts.md`. Keep the sourced behavior. Use a derived JSON shape only when the archive has no shape, and say so. Do not paint the API in brand colors. Do not send a translated sentence as the error body.
-11. For Word, PowerPoint, or Excel, follow `references/office-derivations.md`. Match the generated 雲箋 files in `samples/` or say which decision differs. Deliver editable text, styles, and cells.
-12. If a needed value is not in the source, stop and name the gap. Do not fill it with a default blue, a new status red, an unstated retry count, or an unstated size.
+9. For a public website, product homepage, guide, or landing page, also follow `references/loop-editorial.md` and load `assets/loop-editorial/loop-editorial.css` after `tokens.css`. It is the measured look of the public ymzz-loop site (`product@ed40e7e`): sans-serif only, the fluid `--t-xs`…`--t-4xl` ladder, four numeric roles (`--num-hero`, `--num-index`, inline, code) with `tabular-nums lining-nums`, the shrinking nav capsule, the bottom section-position capsule, foldables, and the 12-hour dial. It is a derived layer. It does not change `tokens.css` and does not add a hue. Dense product UI keeps the 14px body token.
+10. For UI on web, desktop, or mobile, also follow `references/interaction-and-states.md` and `references/frontend.md`. Cover loading, empty, error, offline, permission, partial success, cancel, and recovery. Keep keyboard, pointer, and touch able to finish the task. On a phone, do not copy the v0.21 sticky `100vh` sidebar.
+11. For a backend or adapter, follow `references/backend-contracts.md`. Keep the sourced behavior. Use a derived JSON shape only when the archive has no shape, and say so. Do not paint the API in brand colors. Do not send a translated sentence as the error body.
+12. For Word, PowerPoint, or Excel, follow `references/office-derivations.md`. Match the generated 雲箋 files in `samples/` or say which decision differs. Deliver editable text, styles, and cells.
+13. If a needed value is not in the source, stop and name the gap. Do not fill it with a default blue, a new status red, an unstated retry count, or an unstated size.
 
 ## Hard rules
 
@@ -86,6 +87,8 @@ Follow this order when sources disagree. Do not collapse a disagreement into one
 | `assets/product/bingce-app.css` | Verbatim 稟冊 v0.21 chrome. Not a second palette. |
 | `references/interaction-and-states.md` | Forms, navigation, tables, charts, loading, empty, error, recovery, responsive behavior. |
 | `references/frontend.md` | Tokens, theme, keyboard, focus, contrast, motion, locale, delivery checks. |
+| `references/loop-editorial.md` | Web layer from ymzz-loop: why it works, sourced values with line numbers, unified type and numeric sizes, nav capsule, section-position capsule, foldables, dial, mapping to `tokens.css`, use and don't, accessibility. |
+| `assets/loop-editorial/` | `loop-editorial.css`, `loop-editorial.js`, and a `demo.html` acceptance page. Derived. |
 | `references/backend-contracts.md` | Sourced error and task rules, then derived payloads. Not a color theme. |
 | `references/office-derivations.md` | Word, PowerPoint, and Excel. Derived. |
 | `scripts/ux_contract.py` | Tests the derived error, progress, and page shapes. |
@@ -103,3 +106,4 @@ Follow this order when sources disagree. Do not collapse a disagreement into one
 - No application, hosted API, checkout, or paid service is part of this package.
 - No `--radius` token and no `--paper` token. 12px and 16px are chrome measurements from `app.css`. `--paper` is an unresolved reference.
 - No command palette, breadcrumb, or clickable report number in the captured 稟冊 v0.21 UI. The playbook requires them for new work.
+- The loop-editorial neutrals `#F1ECE0`, `#F1ECDC` are measured from ymzz-loop. They are not in the whitepaper and are not locked colors. Real-device rendering of CJK headings on Windows, macOS, iOS, and Android is not verified.

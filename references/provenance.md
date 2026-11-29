@@ -23,6 +23,8 @@ Archive inspected: `wenrun-design-system-v7.1`, 83 files, uploaded as `v021-wenr
 | Office mapping | not in the archive | requested for this skill | derived | `references/office-derivations.md` |
 | 稟冊 v0.21 tokens.css | `app/ui/tokens.css` at commit `4d59b866` | byte-identical to the v7.1 file | same locked colors | `assets/tokens/tokens.css` |
 | 稟冊 chrome | `app/ui/app.css` | radius 12/16, compact density, unresolved `--paper` | measured, not a new palette | `assets/product/bingce-app.css` |
+| Website layer「loop editorial」 | not in the archive; measured from Ya-MiC/ymzz-loop `product@ed40e7e` `site/style.css`, `site/app.js` | `references/loop-editorial.md` §2 lists file and line | derived; neutrals `#F1ECE0` `#F1ECDC` not promoted | `assets/loop-editorial/` |
+| Numeric and type-size rules | derived here; principles read from Ludi-Herry MIT repos (desktop-agent-ui, b-end-design-system-skill, mobile-design-system-skill, inkra); ludi-kit has no license and is cited for an idea only | `references/loop-editorial.md` §4.3 | derived | `references/loop-editorial.md` §4 |
 | Generated Office samples | not in the archive | `scripts/build_office_samples.py` | derived 雲箋 files | `samples/` |
 | Interaction and non-ideal states | docs/10, docs/03, docs/09, root contract §5 | verbatim copies of docs/08, docs/09, docs/10 | sourced principles | `references/interaction-and-states.md` |
 | Frontend token consumption | tokens.css, docs/08 §3 | root contract §9 | sourced | `references/frontend.md` |

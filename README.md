@@ -28,6 +28,7 @@
 |---|---|---|
 | UI / UX，網頁、桌面、手機 | 稱呼第一屏、側欄、表單、空與錯誤、載入與恢復 | [`references/product-recipes.md`](references/product-recipes.md) |
 | Frontend | token、主題、焦點、對比、減少動態、在地化 | [`references/frontend.md`](references/frontend.md) |
+| 網站編排（loop editorial） | 無襯線、統一字號與數字、會收縮的頂部導覽、底部位置膠囊、收合、12 小時錶盤 | [`references/loop-editorial.md`](references/loop-editorial.md) · [`assets/loop-editorial/`](assets/loop-editorial/) |
 | Backend | 穩定錯誤碼、校驗、進度、取消、隱私。不是把伺服器塗成品牌色 | [`references/backend-contracts.md`](references/backend-contracts.md) |
 | Word DOCX、PowerPoint PPTX、Excel XLSX | 同一套色與字級。原始包沒有寫這三種格式，所以這部分標成推導 | [`references/office-derivations.md`](references/office-derivations.md) |
 
@@ -131,6 +132,7 @@ On a clean checkout, install the test dependency first, then run the tests: `pyt
 |---|---|---|
 | UI / UX on web, desktop, and mobile | Nickname first, sidebar, forms, empty and error, loading and recovery | [`references/product-recipes.md`](references/product-recipes.md) |
 | Frontend | Tokens, theme, focus, contrast, reduced motion, locale | [`references/frontend.md`](references/frontend.md) |
+| Website layer (loop editorial) | Sans-serif only, unified type and numeric sizes, shrinking nav, section-position capsule, foldables, 12-hour dial | [`references/loop-editorial.md`](references/loop-editorial.md) · [`assets/loop-editorial/`](assets/loop-editorial/) |
 | Backend | Stable error codes, validation, progress, cancel, privacy. Not a coat of brand color on the server | [`references/backend-contracts.md`](references/backend-contracts.md) |
 | Word DOCX, PowerPoint PPTX, Excel XLSX | The same color and type. The archive never names these formats, so the mapping is derived | [`references/office-derivations.md`](references/office-derivations.md) |
 
