@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light" data-palette="cloud" class="le">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>wenrun loop editorial · demo</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="loop-editorial.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="le">
+<div class="le-readbar" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<header class="le-nav">
+  <a class="brand" href="#top">wenrun</a>
+  <nav class="links" aria-label="主要">
+    <a href="#a">開始</a><a href="#b">數字</a><a href="#c">收合</a><a href="#d">錶盤</a><a href="#e">問題</a>
+  </nav>
+  <button class="chip" type="button" id="themeBtn">暗色</button>
+</header>
+<main>
+<section class="hero" id="top" data-le-hero>
+  <div class="panel le-reveal">
+    <p class="label">示範 · loop editorial</p>
+    <h1>每日復盤，<br>自動就位。</h1>
+    <p class="lede">這一頁只用來驗收本層的字號、數字、導覽、位置膠囊、收合與錶盤。文字是示範用。</p>
+    <ul class="stats">
+      <li><span class="num-hero">$<span data-count-to="0">0</span></span><span class="label">每月費用</span></li>
+      <li><span class="num-hero"><span data-count-to="600">600</span><span class="unit">天</span></span><span class="label">本章天數</span></li>
+      <li><span class="num-hero"><span data-count-to="4">4</span></span><span class="label">個同步端</span></li>
+    </ul>
+  </div>
+  <div class="panel le-reveal dialp"><p class="label">你的本地時間</p><div class="le-dial"><svg aria-hidden="true"></svg><bdi class="clock num-hero num-ltr" aria-live="off">00:00</bdi></div></div>
+</section>
+<section class="sec" id="a" data-spy="開始" data-spy-from=".label"><div class="panel"><p class="label">開始</p><h2>四步寫下第一篇</h2>
+  <ol class="steps"><li><span class="num-index">01</span> Fork</li><li><span class="num-index">02</span> 連接 Notion</li><li><span class="num-index">03</span> 設定時區</li><li><span class="num-index">04</span> 跑一次</li></ol></div></section>
+<section class="sec" id="b" data-spy="數字" data-spy-from=".label"><div class="panel"><p class="label">數字</p><h2>同一角色，同一尺寸</h2>
+  <p>句中數字跟著正文：已連續 <span class="num-inline">128</span> 天，下次提醒 <bdi class="num-ltr">07:00 UTC</bdi>，版本 <bdi class="num-ltr">v0.20.4</bdi>。</p>
+  <table><thead><tr><th>代號</th><th>比例</th></tr></thead><tbody><tr><td>VT</td><td>46%</td></tr><tr><td>2330.TW</td><td>16%</td></tr></tbody></table></div></section>
+<section class="sec" id="c" data-spy="收合" data-spy-from=".label"><div class="panel foldable is-open"><p class="label">收合</p>
+  <button class="fold-tog" type="button" aria-expanded="true" aria-controls="fb"><span class="fold-chev" aria-hidden="true"></span><span class="vh">收合</span></button>
+  <div class="fold-body" id="fb"><div><p>可收合卡片：按鈕用 aria-expanded，內容用 grid 0fr → 1fr 展開。</p></div></div></div></section>
+<section class="sec" id="d" data-spy="錶盤" data-spy-from=".label"><div class="panel"><p class="label">錶盤</p><h2>12 小時 = 360°</h2><p class="lede">一圈光環，一個光點，每秒校正一次。</p></div></section>
+<section class="sec" id="e" data-spy="問題" data-spy-from=".label"><div class="panel"><p class="label">問題</p>
+  <details><summary>真的免費嗎？</summary><p>示範答案。</p></details>
+  <details><summary>資料在哪裡？</summary><p>示範答案。</p></details></div></section>
+</main>
+<nav class="le-spy" aria-label="頁面位置"><ol></ol></nav>
+<script src="loop-editorial.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

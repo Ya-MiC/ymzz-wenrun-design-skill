@@ -1,0 +1,252 @@
+/* ============================================================
+   晏銘湛箴 · wenrun web layer「loop editorial」v1
+   Source of the look: Ya-MiC/ymzz-loop, branch product, commit ed40e7e,
+   site/style.css + site/app.js. Line numbers are in
+   references/loop-editorial.md. This file is a DERIVED layer:
+   - it does not replace or edit assets/tokens/tokens.css (verbatim, hashed);
+   - load tokens.css first, then this file;
+   - it adds no brand hue. New values below are neutrals or sizes, each
+     marked 【loop 實測】(copied from ymzz-loop) or 【派生】(decided here).
+   ============================================================ */
+
+:root{
+  /* ---------- 字體：全部無襯線（使用者 2026-11-29 指定） ----------
+     loop 原始 --f-body（style.css:1091）一字不改。
+     loop 的 --f-display 是 Fraunces + 襯線中文（style.css:1090）；本層預設
+     改用無襯線，Fraunces 只作可選的拉丁展示字（見 --le-f-display-serif-latin）。 */
+  --le-f-body:"Inter","Noto Sans TC","Noto Sans SC","Noto Sans KR","PingFang TC","Apple SD Gothic Neo","Malgun Gothic","Microsoft YaHei",system-ui,sans-serif; /*【loop 實測】*/
+  --le-f-display:var(--le-f-body);                                     /*【派生】無襯線標題 */
+  --le-f-display-serif-latin:"Fraunces","Noto Serif TC","Noto Serif SC","Noto Serif KR","Songti TC","Source Han Serif",ui-serif,Georgia,serif; /*【loop 實測】可選，預設不用 */
+  --le-f-code:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; /*【loop 實測】只給程式碼與檔名 */
+
+  /* ---------- 字號階梯（loop style.css:297-299，流體 clamp）---------- */
+  --t-xs:clamp(0.75rem,calc(0.75rem + 1 * (100vw - 360px) / 1080),0.8125rem);  /* 12 → 13px  標籤、索引、圖說 */
+  --t-sm:var(--t-base);                              /* 已併入 base（Ludi：消滅只差 1–2px 的層級） */
+  --t-base:clamp(1rem,calc(1rem + 1 * (100vw - 360px) / 1080),1.0625rem);  /* 16 → 17px  正文、表格、次要說明 */
+  --t-lg:clamp(1.25rem,calc(1.25rem + 1 * (100vw - 360px) / 1080),1.3125rem);  /* 20 → 21px  卡片標題 h3 */
+  --t-xl:clamp(1.5rem,calc(1.5rem + 4 * (100vw - 360px) / 1080),1.75rem);  /* 24 → 28px  小節標題 */
+  --t-2xl:clamp(1.75rem,calc(1.75rem + 12 * (100vw - 360px) / 1080),2.5rem);  /* 28 → 40px  區塊 h2（窄頁）、首屏大數字 */
+  --t-3xl:clamp(2.25rem,calc(2.25rem + 28 * (100vw - 360px) / 1080),4rem);  /* 36 → 64px  區塊 h2（寬頁）、子頁 h1 */
+  --t-4xl:clamp(2.75rem,calc(2.75rem + 44 * (100vw - 360px) / 1080),5.5rem);  /* 44 → 88px  首頁 h1、頁尾大字 */
+
+  /* 行高與字距（loop style.css:300；中日韓覆寫見下方 :lang） */
+  --lh-tight:1.08;--lh-snug:1.35;--lh-body:1.65;
+  --tr-display:-.02em;--tr-label:.08em;
+
+  /* ---------- 數字（本層新增，統一尺寸）----------
+     角色只有四種；同一角色在整個網站只能有一個樣式。 */
+  --num-hero:var(--t-2xl);   /* 首屏大數字：時鐘、日期、統計 $0/600/4，一個尺寸 */
+  --num-hero-wght:500;
+  --num-hero-track:-.02em;
+  --num-index:var(--t-xs);   /* 序號 01 / 02 / 03：步驟、列表、卡片編號 */
+  --num-index-wght:600;
+  --num-unit:var(--t-base);          /* 大數字旁的單位（h、m、天、%）相對數字的比例【派生】 */
+  --num-feat:tabular-nums lining-nums; /* 全站數字：等寬 + 齊線 */
+
+  /* ---------- 間距（loop style.css:302，4px 網格的 rem 寫法）---------- */
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;--s8:4rem;
+  --frame:clamp(.75rem,1.8vw,1.5rem);              /* 卡片與卡片、卡片與視窗的縫 */
+  --edge-x:clamp(1rem,3vw,2.5rem);
+  --gutter:clamp(1rem,2.2vw,2rem);
+  --pad:clamp(1.5rem,4vw,3.5rem);                  /* 大卡內距 */
+  --pad-card:clamp(1.1rem,2.2vw,1.75rem);          /* 小卡內距 */
+  --R:clamp(1.6rem,2.55vw,2.25rem);                /* 卡片圓角（loop 計算值） */
+  --Ri:max(.9rem,calc(var(--R) - var(--pad-card)));/* 內層同心圓角 */
+  --measure:62ch;
+  --content-w:min(72rem,calc(100vw - (2 * var(--edge-x))));
+
+  /* ---------- 表面（淺色雲箋；loop style.css:1102-1109）---------- */
+  --le-ground:#F1ECE0;                             /*【loop 實測】中性暖米底，不是第五色 */
+  --le-paper:var(--c-cloud-paper);
+  --le-panel:color-mix(in srgb,#fff 70%,var(--le-paper));
+  --le-edge:color-mix(in srgb,var(--ink-1) 7%,transparent);
+  --le-edge-strong:color-mix(in srgb,var(--ink-1) 12%,transparent);
+  --le-label-ink:var(--ink-2);   /*【派生】loop 用 #7A7268 只得 4.02:1，改用 ink-2 4.73:1 */
+
+  /* ---------- 動效（loop style.css:12、214、3658）---------- */
+  --le-ease:cubic-bezier(.22,1,.36,1);  /* 收縮、展開、玻璃 */
+  --le-ease-in:cubic-bezier(.2,.7,.2,1);/* 進場 */
+  --le-d1:300ms;--le-d2:600ms;--le-d3:900ms;
+  --le-nav-d:.55s;
+
+  font-variant-numeric:var(--num-feat);
+}
+/* whole-pixel sizes where CSS round() exists; others keep the fluid value */
+@supports (font-size:round(nearest,1px,1px)){:root{
+  --t-xs:round(nearest,clamp(0.75rem,calc(0.75rem + 1 * (100vw - 360px) / 1080),0.8125rem),1px);
+  --t-base:round(nearest,clamp(1rem,calc(1rem + 1 * (100vw - 360px) / 1080),1.0625rem),1px);
+  --t-lg:round(nearest,clamp(1.25rem,calc(1.25rem + 1 * (100vw - 360px) / 1080),1.3125rem),1px);
+  --t-xl:round(nearest,clamp(1.5rem,calc(1.5rem + 4 * (100vw - 360px) / 1080),1.75rem),1px);
+  --t-2xl:round(nearest,clamp(1.75rem,calc(1.75rem + 12 * (100vw - 360px) / 1080),2.5rem),1px);
+  --t-3xl:round(nearest,clamp(2.25rem,calc(2.25rem + 28 * (100vw - 360px) / 1080),4rem),1px);
+  --t-4xl:round(nearest,clamp(2.75rem,calc(2.75rem + 44 * (100vw - 360px) / 1080),5.5rem),1px);
+}}
+
+:lang(zh-Hant),:lang(zh-CN),:lang(ko),:lang(ja){
+  --lh-tight:1.25;--lh-snug:1.5;--lh-body:1.85;--tr-display:0;--tr-label:.02em; /* loop style.css:306 */
+}
+[data-theme="dark"]{
+  --le-ground:var(--bg-1);          /* #2A241D，與 tokens.css 暗色 bg-1 相同 */
+  --le-paper:var(--bg-2);
+  --le-panel:var(--bg-2);           /* #352E25 */
+  --le-edge:rgba(230,225,213,.10);
+  --le-edge-strong:rgba(230,225,213,.16);
+  --num-hero-wght:400;              /* 暗色字重降一檔 */
+  --num-index-wght:500;
+}
+[data-palette="earth"]{
+  --le-ground:var(--c-earth-oat);
+  --le-paper:#F1ECDC;               /*【loop 實測】style.css:1114 */
+  --le-panel:color-mix(in srgb,#fff 62%,var(--le-paper));
+}
+
+/* ---------- 基礎 ---------- */
+.le body,body.le{
+  background:var(--le-ground);color:var(--ink-1);
+  font:400 var(--t-base)/var(--lh-body) var(--le-f-body);
+  font-variant-numeric:var(--num-feat);
+  -webkit-font-smoothing:antialiased;text-wrap:pretty;
+}
+.le h1,.le h2,.le h3{font-family:var(--le-f-display);text-wrap:balance;margin:0}
+.le h1{font-size:var(--t-4xl);font-weight:600;line-height:var(--lh-tight);letter-spacing:var(--tr-display)}
+.le h2{font-size:var(--t-3xl);font-weight:500;line-height:var(--lh-tight);letter-spacing:var(--tr-display)}
+.le h3{font-size:var(--t-lg);font-weight:500;line-height:var(--lh-snug)}
+.le .label{font:600 var(--t-xs)/var(--lh-snug) var(--le-f-body);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--le-label-ink);margin:0}
+.le .lede{color:var(--ink-2);max-inline-size:var(--measure)}
+[data-theme="dark"] .le h1,[data-theme="dark"].le h1{font-weight:500}
+
+/* ---------- 數字配方 ---------- */
+.num-hero{font:var(--num-hero-wght) var(--num-hero)/1 var(--le-f-body);letter-spacing:var(--num-hero-track);font-variant-numeric:var(--num-feat)}
+.num-hero .unit{font-size:var(--num-unit);font-weight:500;letter-spacing:0;margin-inline-start:.08em;color:var(--ink-2)}
+.num-index{font:var(--num-index-wght) var(--num-index)/1 var(--le-f-body);letter-spacing:.02em;font-variant-numeric:var(--num-feat);color:var(--le-label-ink)}
+.num-inline{font:inherit;font-variant-numeric:var(--num-feat)} /* 句中數字：跟著所在那行，不另設字號 */
+bdi.num,.num-ltr{direction:ltr;unicode-bidi:isolate}           /* 版本號、時間、金額在 RTL 也保持左到右 */
+
+/* ---------- 卡片 ---------- */
+.le .panel{position:relative;background:var(--le-panel);border-radius:var(--R);padding:var(--pad);box-shadow:inset 0 0 0 1px var(--le-edge);overflow:hidden;isolation:isolate}
+
+/* ---------- 1. 頂部膠囊導覽：首屏寬 → 內容寬（loop style.css:2974-3000、3632-3680；app.js:575-648）---------- */
+@property --nav-p{syntax:"<number>";inherits:true;initial-value:0}
+.le-nav{
+  --nav-p:0;
+  position:sticky;inset-block-start:var(--frame);z-index:50;box-sizing:border-box;
+  display:flex;align-items:center;gap:var(--s2) var(--s5);
+  inline-size:calc(var(--nav-hero-w,100%) - (var(--nav-p) * (var(--nav-hero-w,100%) - var(--content-w))));
+  max-inline-size:var(--nav-hero-w,100%);margin-inline:auto;margin-block:var(--frame);
+  padding:.55rem clamp(.75rem,1.5vw,1.25rem);
+  border-radius:calc(1.1rem + (var(--nav-p) * 4rem));
+  --nav-alpha:calc(.78 - (var(--nav-p) * .28));
+  --nav-blur:calc(8px + (var(--nav-p) * 10px));
+  background:color-mix(in srgb,var(--le-panel) calc(var(--nav-alpha) * 100%),transparent);
+  backdrop-filter:blur(var(--nav-blur)) saturate(1.35);-webkit-backdrop-filter:blur(var(--nav-blur)) saturate(1.35);
+  box-shadow:0 .45rem 1.25rem -.55rem rgba(42,36,29,calc(.12 + var(--nav-p) * .12)),inset 0 0 0 1px color-mix(in srgb,var(--le-edge) 55%,transparent);
+  transition:width var(--le-nav-d) var(--le-ease),border-radius var(--le-nav-d) var(--le-ease),background .35s var(--le-ease),box-shadow .45s var(--le-ease),--nav-p var(--le-nav-d) var(--le-ease);
+}
+.le-nav .links{display:flex;gap:var(--s1);min-inline-size:0}
+.le-nav .links a{display:inline-flex;align-items:center;min-block-size:2.75rem;padding-inline:var(--s3);border-radius:99rem;font:600 var(--t-sm)/1 var(--le-f-body);color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.le-nav .links a:hover,.le-nav .links a[aria-current]{color:var(--ink-1);background:color-mix(in srgb,var(--accent) 22%,transparent)}
+/* 手機：連結一行橫向滑動，不換三行（【派生】loop 在手機會換兩行） */
+@media (max-width:48rem){
+  .le-nav{inline-size:calc(100% - (2 * var(--edge-x)));max-inline-size:none;border-radius:1.25rem;transition:none;flex-wrap:wrap}
+  .le-nav .links{order:3;flex:1 0 100%;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .le-nav .links::-webkit-scrollbar{display:none}
+  .le-nav .links a{scroll-snap-align:start}
+}
+
+/* ---------- 2. 頂部閱讀進度線（loop style.css:1175-1192）---------- */
+.le-readbar{position:fixed;inset-block-start:0;inset-inline:0;z-index:80;block-size:3px;background:color-mix(in srgb,var(--ink-1) 6%,transparent);pointer-events:none;overflow:hidden}
+.le-readbar>i{display:block;block-size:100%;inline-size:100%;transform-origin:left center;transform:scaleX(var(--read-p,0));background:linear-gradient(90deg,var(--accent),var(--accent-warm),var(--accent-soft))}
+[dir=rtl] .le-readbar>i{transform-origin:right center}
+
+/* ---------- 3. 底部「當前位置」膠囊（loop style.css:2350-2422、3686-3762、4193-4204）---------- */
+.le-spy{position:fixed;inset-inline:0;inset-block-end:0;z-index:40;display:flex;justify-content:center;
+  padding:.55rem .75rem max(.55rem,env(safe-area-inset-bottom,0px));pointer-events:none;
+  --spy-glass:.55;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--le-ground) calc(var(--spy-glass) * 72%),transparent) 42%)}
+.le-spy ol{pointer-events:auto;list-style:none;margin:0;padding:.35rem .55rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .15rem;
+  max-inline-size:min(42rem,96vw);border-radius:99rem;
+  background:color-mix(in srgb,var(--le-panel) calc((.58 + var(--spy-glass) * .32) * 100%),transparent);
+  backdrop-filter:blur(calc(.55rem + var(--spy-glass) * .65rem)) saturate(1.3);-webkit-backdrop-filter:blur(calc(.55rem + var(--spy-glass) * .65rem)) saturate(1.3);
+  box-shadow:0 .45rem 1.2rem -.55rem rgba(42,36,29,calc(.1 + var(--spy-glass) * .14)),inset 0 0 0 1px color-mix(in srgb,var(--le-edge) 48%,transparent)}
+.le-spy a{--spy-fill:0;position:relative;display:inline-flex;align-items:center;gap:.35rem;min-block-size:2.5rem;padding:.45rem .6rem;border-radius:99rem;
+  font:400 var(--t-xs)/1.2 var(--le-f-body);letter-spacing:.02em;text-decoration:none;
+  color:color-mix(in srgb,var(--le-label-ink) calc(100% - var(--spy-fill) * 35%),var(--ink-1));
+  background:color-mix(in srgb,var(--le-panel) calc(var(--spy-fill) * 62%),color-mix(in srgb,var(--accent-soft) calc(var(--spy-fill) * 28%),transparent));
+  transition:color .28s var(--le-ease),background .28s var(--le-ease),box-shadow .32s var(--le-ease)}
+.le-spy a i{display:block;inline-size:.35rem;block-size:.35rem;border-radius:50%;flex:none;
+  opacity:calc(.4 + var(--spy-fill) * .55);background:color-mix(in srgb,var(--le-label-ink) calc(100% - var(--spy-fill) * 100%),var(--accent-warm))}
+.le-spy a[aria-current]{color:var(--ink-1);
+  background:color-mix(in srgb,var(--le-panel) 58%,color-mix(in srgb,var(--accent-soft) 48%,transparent));
+  box-shadow:0 .25rem .85rem -.3rem color-mix(in srgb,var(--accent) 32%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--accent-soft) 60%,transparent)}
+.le-spy a[aria-current] i{background:var(--accent-warm);opacity:1;transform:scale(1.25);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-soft) 42%,transparent)}
+.le-spy a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:40rem){.le-spy a span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.le-spy a i{inline-size:.45rem;block-size:.45rem}}
+@media (pointer:coarse){.le-spy a{min-block-size:2.75rem}}
+.le main{padding-block-end:3.5rem} /* 讓固定膠囊不蓋住最後一段 */
+
+/* ---------- 4. 可收合條目（loop style.css:188-191、1367-1400）---------- */
+.le details{border-block-end:1px solid var(--ink-line,rgba(61,56,51,.08))}
+.le summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-block-size:3.5rem;font:500 var(--t-base)/var(--lh-snug) var(--le-f-body)}
+.le summary::-webkit-details-marker{display:none}
+.le summary::after{content:"+";font:400 var(--t-xl)/1 var(--le-f-body);transition:transform .3s var(--le-ease)}
+.le details[open]>summary::after{transform:rotate(45deg)}
+.le details>p,.le details>.ans{margin:0 0 var(--s4);color:var(--ink-2);max-inline-size:var(--measure)}
+.fold-tog{display:inline-grid;place-items:center;inline-size:2.25rem;block-size:2.25rem;border:0;border-radius:99rem;background:color-mix(in srgb,var(--ink-1) 5%,transparent);box-shadow:inset 0 0 0 1px var(--le-edge);color:var(--ink-1);cursor:pointer}
+.fold-chev{display:block;inline-size:.55rem;block-size:.55rem;border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor;transform:rotate(45deg);transition:transform .35s var(--le-ease)}
+.foldable.is-open .fold-chev{transform:rotate(225deg)}
+.fold-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s var(--le-ease),opacity .35s var(--le-ease)}
+.foldable:not(.is-open) .fold-body{grid-template-rows:0fr;opacity:0}
+.fold-body>*{min-block-size:0;overflow:hidden}
+
+/* ---------- 5. 12 小時光點錶盤（loop style.css:2561-2592；app.js:31-84）---------- */
+.le-dial{inline-size:min(100%,13.5rem);aspect-ratio:1;position:relative}
+.le-dial svg{overflow:visible;inline-size:100%;block-size:100%}
+.le-dial .s1{stop-color:var(--accent)}.le-dial .s2{stop-color:var(--accent-warm)}.le-dial .s3{stop-color:var(--accent-soft)}
+.le-dial .halo{fill:none;stroke:url(#arcg);stroke-width:15;opacity:.16}
+.le-dial .ring{fill:none;stroke:url(#arcg);stroke-width:5;opacity:.62}
+.le-dial .hair{fill:none;stroke:var(--ink-1);stroke-width:.4;opacity:.14}
+.le-dial .dot{fill:var(--accent-warm);stroke:var(--le-panel);stroke-width:1.4}
+.le-dial .dot-soft{fill:var(--accent-warm);opacity:.16}
+.le-dial .clock{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+[data-theme="dark"] .le-dial .halo{opacity:.12}[data-theme="dark"] .le-dial .ring{opacity:.5}
+[data-theme="dark"] .le-dial .dot{fill:var(--ink-1)}
+
+/* ---------- 6. 進場（loop style.css:201-202）---------- */
+.js .le-reveal{opacity:0;transform:translateY(1.75rem);transition:opacity .7s var(--le-ease-in),transform .9s var(--le-ease-in);transition-delay:calc(var(--i,0) * 70ms)}
+.js .le-reveal.in{opacity:1;transform:none}
+
+/* ---------- 減少動態 / 減少透明 / 列印 ---------- */
+@media (prefers-reduced-motion:reduce){
+  .le-nav{transition:none;--nav-p:1;inline-size:var(--content-w)}
+  .le-spy,.le-spy ol,.le-spy a,.fold-body,.fold-chev,.le summary::after{transition:none}
+  .le-spy a[aria-current] i{transform:none}
+  .js .le-reveal{opacity:1;transform:none;transition:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .le-nav,.le-spy ol{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--le-panel)}
+}
+@media print{.le-nav,.le-spy,.le-readbar{display:none}}
+
+/* form controls take the page size, not the 13.33px browser default */
+:where(.le) :where(button,input,select,textarea){font-size:inherit}
+
+/* ===== ludi 4px grid snap (generated by ludigrid.py; do not edit by hand) ===== */
+@supports (padding:round(nearest,1px,4px)){
+:where(p,ol,ul,dl,dd,figure,blockquote,pre,h1,h2,h3,h4,h5,h6,hr,fieldset){margin-block:round(nearest,1em,4px)}
+:where(ol,ul){padding-inline-start:round(nearest,2.5em,4px)}
+:where(button){padding-block:0;padding-inline:8px}
+:where(input,select,textarea){padding:4px}
+:where(input[type=checkbox],input[type=radio]){margin:4px}
+:where(td,th){padding:0}
+.num-hero .unit{margin-inline-start:round(nearest,.08em,4px)}
+.le .panel{padding:round(nearest,var(--pad),4px)}
+.le-nav{gap:round(nearest,var(--s2),4px) round(nearest,var(--s5),4px);margin-block:round(nearest,var(--frame),4px);padding:round(nearest,.55rem,4px) round(nearest,clamp(.75rem,1.5vw,1.25rem),4px)}
+.le-nav .links{gap:round(nearest,var(--s1),4px)}
+.le-nav .links a{padding-inline:round(nearest,var(--s3),4px)}
+.le-spy{padding:round(nearest,.55rem,4px) .75rem round(nearest,max(.55rem,env(safe-area-inset-bottom,0px)),4px)}
+.le-spy ol{padding:round(nearest,.35rem,4px) round(nearest,.55rem,4px);gap:round(nearest,.2rem,4px) round(nearest,.15rem,4px)}
+.le-spy a{gap:round(nearest,.35rem,4px);padding:round(nearest,.45rem,4px) round(nearest,.6rem,4px)}
+.le summary{gap:round(nearest,var(--s4),4px)}
+.le details>p,.le details>.ans{margin:0 0 round(nearest,var(--s4),4px)}
+}
+/* ===== end ludi 4px grid snap ===== */
