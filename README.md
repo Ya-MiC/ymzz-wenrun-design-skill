@@ -8,6 +8,8 @@
 
 ## 給代理
 
+代理快速開始與「每種交付物讀哪個檔案」見 [`AGENTS.md`](AGENTS.md)。
+
 這個儲存庫的根目錄就是技能。Cursor 讀 `.cursor/skills/ymzz-wenrun-design`，該連結指向根目錄。
 
 其他代理：把這個儲存庫放到技能目錄，目錄名用 `ymzz-wenrun-design`，先讀 `SKILL.md`。
@@ -29,6 +31,8 @@
 | UI / UX，網頁、桌面、手機 | 稱呼第一屏、側欄、表單、空與錯誤、載入與恢復 | [`references/product-recipes.md`](references/product-recipes.md) |
 | Frontend | token、主題、焦點、對比、減少動態、在地化 | [`references/frontend.md`](references/frontend.md) |
 | 網站編排（loop editorial） | 無襯線、統一字號與數字、會收縮的頂部導覽、底部位置膠囊、收合、12 小時錶盤 | [`references/loop-editorial.md`](references/loop-editorial.md) · [`assets/loop-editorial/`](assets/loop-editorial/) |
+| 漢字排版（簡體與繁體並列） | lang、字體堆疊、授權、標點位置、避頭尾、Office 東亞字型 | [`references/cjk-typography.md`](references/cjk-typography.md) · [`samples/cjk/`](samples/cjk/) |
+| 多渠道 | Photoshop／Illustrator、Figma、Blender、Sculta、影片、社群尺寸 | [`references/channels.md`](references/channels.md) · [`assets/channels/`](assets/channels/) |
 | Backend | 穩定錯誤碼、校驗、進度、取消、隱私。不是把伺服器塗成品牌色 | [`references/backend-contracts.md`](references/backend-contracts.md) |
 | Word DOCX、PowerPoint PPTX、Excel XLSX | 同一套色與字級。原始包沒有寫這三種格式，所以這部分標成推導 | [`references/office-derivations.md`](references/office-derivations.md) |
 

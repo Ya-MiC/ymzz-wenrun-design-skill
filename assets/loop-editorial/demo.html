@@ -16,7 +16,11 @@
   <nav class="links" aria-label="主要">
     <a href="#a">開始</a><a href="#b">數字</a><a href="#c">收合</a><a href="#d">錶盤</a><a href="#e">問題</a>
   </nav>
-  <button class="chip" type="button" id="themeBtn">暗色</button>
+  <div class="le-tools">
+    <label class="le-chip"><span class="vh">語言</span><select id="leLang"><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option></select></label>
+    <label class="le-chip"><span class="vh">色系</span><select id="lePalette"><option value="cloud">雲箋</option><option value="earth">陶土</option></select></label>
+    <button class="le-chip" type="button" id="leTheme" aria-pressed="false"><span data-le-theme-tx>暗色</span></button>
+  </div>
 </header>
 <main>
 <section class="hero" id="top" data-le-hero>
@@ -30,7 +34,22 @@
       <li><span class="num-hero"><span data-count-to="4">4</span></span><span class="label">個同步端</span></li>
     </ul>
   </div>
-  <div class="panel le-reveal dialp"><p class="label">你的本地時間</p><div class="le-dial"><svg aria-hidden="true"></svg><bdi class="clock num-hero num-ltr" aria-live="off">00:00</bdi></div></div>
+  <div class="panel le-reveal le-dialp dialp" tabindex="-1"><p class="label">你的本地時間</p>
+    <div class="le-dial"><svg aria-hidden="true"></svg><div class="clock"><bdi class="le-clock-text num-hero num-ltr" aria-live="off">00:00</bdi><bdi class="le-pomo-time num-ltr">25:00</bdi><span class="le-pomo-mode">專注</span></div></div>
+    <div class="le-pomo-ui" role="group" aria-label="番茄鐘">
+      <p class="le-pomo-count"><span>今日番茄</span> <bdi class="le-pomo-done">0</bdi> <span class="le-pomo-dots" aria-hidden="true"></span></p>
+      <div class="le-pomo-btns"><button class="primary le-pomo-go" type="button">開始</button><button class="le-pomo-skip" type="button">跳過</button><button class="le-pomo-reset" type="button">重設</button></div>
+      <details class="le-pomo-set"><summary>計時設定</summary><div class="le-pomo-form">
+        <label for="ps1">專注（分）</label><input id="ps1" type="number" min="1" max="180" data-pomo-cfg="focus">
+        <label for="ps2">短休息（分）</label><input id="ps2" type="number" min="1" max="60" data-pomo-cfg="short">
+        <label for="ps3">長休息（分）</label><input id="ps3" type="number" min="1" max="120" data-pomo-cfg="long">
+        <label for="ps4">幾次後長休息</label><input id="ps4" type="number" min="2" max="12" data-pomo-cfg="every">
+      </div></details>
+      <p class="le-pomo-hint">P 專注模式 · 空白鍵 開始/暫停 · R 重設 · Esc 離開</p>
+      <p class="vh le-pomo-read" role="timer" aria-atomic="true"></p>
+    </div>
+    <button class="le-pomo-fm" type="button" aria-pressed="false" aria-label="專注模式">⤢</button>
+  </div>
 </section>
 <section class="sec" id="a" data-spy="開始" data-spy-from=".label"><div class="panel"><p class="label">開始</p><h2>四步寫下第一篇</h2>
   <ol class="steps"><li><span class="num-index">01</span> Fork</li><li><span class="num-index">02</span> 連接 Notion</li><li><span class="num-index">03</span> 設定時區</li><li><span class="num-index">04</span> 跑一次</li></ol></div></section>
@@ -45,6 +64,14 @@
   <details><summary>真的免費嗎？</summary><p>示範答案。</p></details>
   <details><summary>資料在哪裡？</summary><p>示範答案。</p></details></div></section>
 </main>
+<footer class="le-foot">
+  <p class="le-huge" aria-hidden="true">wenrun<span>·</span>loop</p>
+  <ul class="le-swatches" aria-label="八個鎖定色">
+    <li data-c="B9DDF1"></li><li data-c="F4DDE7"></li><li data-c="F8F6EF"></li><li data-c="CDBFE0"></li><li data-c="B7C8A8"></li><li data-c="E8E3CC"></li><li data-c="CBBF9E"></li><li data-c="A38E7A"></li>
+  </ul>
+  <p><b>晏銘湛箴</b> · 示範頁尾</p>
+  <p class="le-foot-links label"><a href="#a">開始</a> · <a href="#b">數字</a> · <a href="#e">問題</a></p>
+</footer>
 <nav class="le-spy" aria-label="頁面位置"><ol></ol></nav>
 <script src="loop-editorial.js"></script>
 <script src="demo.js"></script>

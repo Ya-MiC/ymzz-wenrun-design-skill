@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // wenrun「loop editorial」behaviour recipes. Derived from Ya-MiC/ymzz-loop
-// product@ed40e7e site/app.js (lines in references/loop-editorial.md).
+// product@030f69b site/app.js (v1 used ed40e7e) (lines in references/loop-editorial.md).
 // No dependency, no network, CSP-safe (no inline style attributes, no eval).
 (function () {
   "use strict";
@@ -102,5 +102,138 @@
     $$(".le-reveal").forEach((el, i) => { el.style.setProperty("--i", String(i % 6)); io.observe(el); });
   }
 
-  window.wenrunLoop = { navCapsule, sectionSpy, foldables, dial12, reveal };
+
+  // ===== v2 additions (source: ymzz-loop product@030f69b) =====
+
+  // 7. Top-bar controls: language, palette, theme. Preference keys match loop
+  // ("ymzz:lang" / "ymzz:palette" / "ymzz:theme", chrome.js:9-10) so a visitor's
+  // choice carries across 晏銘湛箴 sites. Theme change uses a View Transition
+  // when available and motion is allowed (loop app.js:350, chrome.js:68-70).
+  function controls(opts = {}) {
+    const root = document.documentElement, prefix = opts.prefix || "ymzz:";
+    const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(prefix + k)); return v ?? d; } catch { return d; } };
+    const set = (k, v) => { try { localStorage.setItem(prefix + k, JSON.stringify(v)); } catch { /* private mode */ } };
+    const langSel = $("#leLang"), palSel = $("#lePalette"), themeBtn = $("#leTheme");
+    const paintTheme = (th) => {
+      root.dataset.theme = th === "dark" ? "dark" : "light";
+      if (themeBtn) { themeBtn.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+        const tx = themeBtn.querySelector("[data-le-theme-tx]"); if (tx) tx.textContent = root.dataset.theme === "dark" ? (opts.lightLabel || "淺色") : (opts.darkLabel || "暗色"); }
+    };
+    const paintPalette = (p) => { root.dataset.palette = p === "earth" ? "earth" : "cloud"; if (palSel) palSel.value = root.dataset.palette; };
+    paintPalette(get("palette", root.dataset.palette || "cloud"));
+    paintTheme(get("theme", root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")));
+    if (themeBtn) themeBtn.addEventListener("click", () => {
+      const th = root.dataset.theme === "dark" ? "light" : "dark";
+      if (document.startViewTransition && !reduce) document.startViewTransition(() => paintTheme(th)); else paintTheme(th);
+      set("theme", th);
+    });
+    if (palSel) palSel.addEventListener("change", () => { paintPalette(palSel.value); set("palette", root.dataset.palette); });
+    if (langSel) {
+      const saved = get("lang", null); if (saved) langSel.value = saved;
+      langSel.addEventListener("change", () => { set("lang", langSel.value); if (opts.onLang) opts.onLang(langSel.value); });
+    }
+    return { setTheme: paintTheme, setPalette: paintPalette };
+  }
+
+  // 8. Pomodoro on the dial. Derived, simplified port of loop app.js:85-290:
+  // 25/5/15, long break after 4; wall-clock endAt so hidden tabs stay right;
+  // state in localStorage only; focus mode by P, #focus, Esc, or the button.
+  // No sound and no notifications in this derived recipe.
+  function pomodoro(root = $(".le-dialp")) {
+    if (!root) return null;
+    const html = document.documentElement;
+    const timeEl = $(".le-pomo-time", root), modeEl = $(".le-pomo-mode", root), go = $(".le-pomo-go", root),
+      skip = $(".le-pomo-skip", root), reset = $(".le-pomo-reset", root), doneEl = $(".le-pomo-done", root),
+      dotsEl = $(".le-pomo-dots", root), fm = $(".le-pomo-fm", root), readEl = $(".le-pomo-read", root), svg = $(".le-dial svg", root);
+    if (!timeEl || !go || !svg) return null;
+    const KEY_ST = "wenrun:pomo", KEY_CFG = "wenrun:pomoCfg";
+    const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+    const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
+    const clampInt = (v, lo, hi, d) => { if (v === null || v === undefined || String(v).trim() === "") return d; const n = Math.round(Number(v)); return Number.isFinite(n) && n >= 1 ? Math.min(hi, Math.max(lo, n)) : d; };
+    const cfgOf = (c) => { c = c || {}; return { focus: clampInt(c.focus, 1, 180, 25), short: clampInt(c.short, 1, 60, 5), long: clampInt(c.long, 1, 120, 15), every: clampInt(c.every, 2, 12, 4) }; };
+    let cfg = cfgOf(load(KEY_CFG, null));
+    const dur = (mode) => cfg[mode] * 60000;
+    const day = (n) => { const d = new Date(n); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+    let st = Object.assign({ mode: "focus", left: dur("focus"), endAt: 0, cycle: 0, done: 0, day: day(Date.now()), dur: dur("focus") }, load(KEY_ST, {}) || {});
+    if (!["focus", "short", "long"].includes(st.mode)) st.mode = "focus";
+    if (st.day !== day(Date.now())) { st.day = day(Date.now()); st.done = 0; }
+    const NS = "http://www.w3.org/2000/svg";
+    const arc = document.createElementNS(NS, "circle");
+    arc.setAttribute("class", "pomo-arc"); arc.setAttribute("r", "84"); arc.setAttribute("pathLength", "100"); arc.setAttribute("transform", "rotate(-90)");
+    arc.setAttribute("stroke-dasharray", "100 100"); arc.setAttribute("stroke-dashoffset", "0");
+    svg.insertBefore(arc, svg.querySelector(".hand"));
+    const left = (n) => Math.min(st.dur, Math.max(0, st.endAt ? st.endAt - n : st.left));
+    const fmt = (ms) => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+    const labels = { focus: root.dataset.labelFocus || "專注", short: root.dataset.labelShort || "短休息", long: root.dataset.labelLong || "長休息" };
+    let timer = 0;
+    const advance = (n) => {
+      let guard = 0;
+      while (st.endAt && st.endAt <= n && guard++ < 200) {
+        const at = st.endAt;
+        if (st.day !== day(at)) { st.day = day(at); st.done = 0; }
+        if (st.mode === "focus") { st.cycle += 1; st.done += 1; st.mode = st.cycle >= cfg.every ? "long" : "short"; }
+        else { if (st.mode === "long") st.cycle = 0; st.mode = "focus"; }
+        st.dur = dur(st.mode); st.left = st.dur; st.endAt = 0; void at;
+      }
+    };
+    const render = () => {
+      const n = Date.now(); advance(n);
+      if (st.day !== day(n)) { st.day = day(n); st.done = 0; }
+      const ms = left(n), off = 100 * (1 - ms / st.dur);
+      timeEl.textContent = fmt(ms);
+      arc.setAttribute("stroke-dashoffset", off.toFixed(2)); arc.style.visibility = off >= 99.9 ? "hidden" : "visible";
+      const dial = $(".le-dial", root); dial.dataset.phase = st.mode; dial.classList.toggle("is-break", st.mode !== "focus");
+      modeEl && (modeEl.textContent = labels[st.mode]);
+      go.textContent = st.endAt ? (root.dataset.labelPause || "暫停") : (st.left < st.dur ? (root.dataset.labelResume || "繼續") : (root.dataset.labelStart || "開始"));
+      const active = !!st.endAt || st.mode !== "focus" || st.left < st.dur;
+      html.classList.toggle("le-pomo-active", active);
+      if (doneEl) doneEl.textContent = String(st.done);
+      if (dotsEl) { dotsEl.replaceChildren(...Array.from({ length: cfg.every }, (_, i) => { const d = document.createElement("i"); if (i < st.cycle) d.className = "on"; return d; })); }
+      if (readEl) readEl.textContent = labels[st.mode] + " " + fmt(ms);
+      save(KEY_ST, st);
+    };
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(() => { render(); schedule(); }, st.endAt ? 250 : 60000); };
+    const toggle = () => { const n = Date.now(); if (st.endAt) { st.left = left(n); st.endAt = 0; } else { st.endAt = n + (st.left > 0 ? st.left : st.dur); } render(); schedule(); };
+    const doReset = () => { st.left = st.dur = dur(st.mode); st.endAt = 0; render(); schedule(); };
+    const doSkip = () => { if (st.mode === "long") st.cycle = 0; st.mode = st.mode === "focus" ? (st.cycle >= cfg.every ? "long" : "short") : "focus"; st.dur = dur(st.mode); st.left = st.dur; st.endAt = 0; render(); schedule(); };
+    go.addEventListener("click", toggle); reset && reset.addEventListener("click", doReset); skip && skip.addEventListener("click", doSkip);
+    $$(".le-pomo-form [data-pomo-cfg]", root).forEach((inp) => {
+      inp.value = cfg[inp.dataset.pomoCfg];
+      inp.addEventListener("change", () => {
+        const idle = !st.endAt && st.left === st.dur;
+        cfg = cfgOf(Object.assign({}, cfg, { [inp.dataset.pomoCfg]: inp.value })); save(KEY_CFG, cfg);
+        inp.value = cfg[inp.dataset.pomoCfg];
+        if (idle) { st.dur = dur(st.mode); st.left = st.dur; }
+        render();
+      });
+    });
+    let prevFocus = null, prevY = 0;
+    const inFocus = () => html.classList.contains("le-focus-mode");
+    const enter = () => { if (inFocus()) return; prevFocus = document.activeElement; prevY = scrollY; html.classList.add("le-focus-mode");
+      fm && fm.setAttribute("aria-pressed", "true"); try { history.replaceState(null, "", location.pathname + location.search + "#focus"); } catch {}
+      try { root.focus({ preventScroll: true }); } catch {} };
+    const exit = () => { if (!inFocus()) return; html.classList.remove("le-focus-mode"); fm && fm.setAttribute("aria-pressed", "false");
+      try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+      scrollTo({ top: prevY, left: 0, behavior: "instant" }); if (prevFocus && prevFocus.focus) try { prevFocus.focus({ preventScroll: true }); } catch {} prevFocus = null; };
+    fm && fm.addEventListener("click", () => (inFocus() ? exit() : enter()));
+    document.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target, tag = t && t.tagName ? t.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      const k = (e.key || "").toLowerCase();
+      if (k === "escape" && inFocus()) { e.preventDefault(); exit(); return; }
+      if (e.repeat) return;
+      if (k === "p") { e.preventDefault(); inFocus() ? exit() : enter(); return; }
+      if (!(inFocus() || root.contains(t))) return;
+      if (e.key === " " && !(tag === "BUTTON" || tag === "A" || tag === "SUMMARY")) { e.preventDefault(); toggle(); }
+      else if (k === "r") { e.preventDefault(); doReset(); }
+    });
+    addEventListener("hashchange", () => { if (location.hash === "#focus") enter(); else if (inFocus()) exit(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+    if (location.hash === "#focus") enter();
+    render(); schedule();
+    return { toggle, reset: doReset, skip: doSkip, enter, exit, state: () => Object.assign({}, st) };
+  }
+
+  window.wenrunLoop = { navCapsule, sectionSpy, foldables, dial12, reveal, controls, pomodoro };
 })();

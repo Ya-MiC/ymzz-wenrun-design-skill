@@ -132,3 +132,7 @@ Example, 雲箋 light, OOXML sRGB, derived mapping:
 | XLSX | ink, family header chip | wrap and widen; do not treat rows as hit targets |
 
 If a value is missing, leave the gap in the file notes. Do not backfill it.
+
+## 漢字：簡體與繁體（v2 補充）
+
+東亞字型依文字選擇：簡體用 Noto Sans SC，繁體用 Noto Sans TC，兩者同等。設定位置與語言標記見 `references/cjk-typography.md` 第 6 節。上文「The type family remains Noto Sans SC」是舊樣本的做法；舊樣本 `samples/yunjian-brief.*` 內容是繁體卻使用 Noto Sans SC，這個差異保留原樣並記錄在該節。新的繁體交付物照 `samples/cjk/*zh-Hant*`。
