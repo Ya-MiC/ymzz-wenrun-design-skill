@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>溫潤 CJK 樣本 · 繁體與簡體並列</title>
+<link rel="stylesheet" href="../../assets/tokens/tokens.css">
+<link rel="stylesheet" href="../../assets/loop-editorial/loop-editorial.css">
+<style>
+  body{margin:0;background:var(--le-ground,#F1ECE0);color:#3D3833}
+  main{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:32px;max-width:1280px;margin:auto}
+  section{background:#F8F6EF;border-radius:16px;padding:24px 28px}
+  h1{font-size:var(--t-2xl,40px);line-height:var(--lh-tight,1.25);margin:0 0 8px;letter-spacing:var(--tr-display,0)}
+  h2{font-size:var(--t-lg,20px);line-height:var(--lh-snug,1.5);margin:20px 0 4px}
+  p,li{font-size:16px;line-height:var(--lh-body,1.85);margin:0 0 8px}
+  .meta{font-size:13px;color:#6E675E}
+  .narrow{inline-size:15em;border-inline-start:2px solid #B9DDF1;padding-inline-start:8px}
+  .vert{writing-mode:vertical-rl;block-size:9em;font-size:16px;line-height:1.85;margin-block-start:8px}
+  code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+  .num{font-variant-numeric:tabular-nums lining-nums}
+  @media (max-width:48rem){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="le">
+<main>
+  <section lang="zh-Hant" id="hant">
+    <p class="meta">lang="zh-Hant" · Noto Sans TC / Source Han Sans TC / PingFang TC / Microsoft JhengHei</p>
+    <h1>溫潤設計：繁體中文排版樣本</h1>
+    <p>同一套色與字級，繁體與簡體並列，不分主從。</p>
+    <h2>標點與避頭尾</h2>
+    <p>標點使用全形：「求史實，明邏輯，見真相。」（引號用「」、『』。）</p>
+    <p class="narrow">避頭尾測試：這一行會換行，逗號、句號、右引號」不應該出現在行首，（左括號不應該出現在行尾。</p>
+    <h2>中西混排與數字</h2>
+    <p>數字 <span class="num">2026</span> 年 <span class="num">12</span> 月 <span class="num">15</span> 日與 English、Inter、<code>tokens.css</code> 混排，共用同一條基線。金額 <span class="num">1,234.50</span>。</p>
+    <h2>直排（需要時）</h2>
+    <p class="vert">直排範例：「求史實，明邏輯，見真相。」</p>
+  </section>
+  <section lang="zh-Hans" id="hans">
+    <p class="meta">lang="zh-Hans" · Noto Sans SC / Source Han Sans SC / PingFang SC / Microsoft YaHei</p>
+    <h1>温润设计：简体中文排版样本</h1>
+    <p>同一套色与字级，简体与繁体并列，不分主从。</p>
+    <h2>标点与避头尾</h2>
+    <p>标点使用全形：“求史实，明逻辑，见真相。”（引号用“”、‘’。）</p>
+    <p class="narrow">避头尾测试：这一行会换行，逗号、句号、右引号”不应该出现在行首，（左括号不应该出现在行尾。</p>
+    <h2>中西混排与数字</h2>
+    <p>数字 <span class="num">2026</span> 年 <span class="num">12</span> 月 <span class="num">15</span> 日与 English、Inter、<code>tokens.css</code> 混排，共用同一条基线。金额 <span class="num">1,234.50</span>。</p>
+    <h2>直排（需要时）</h2>
+    <p class="vert">直排范例：“求史实，明逻辑，见真相。”</p>
+  </section>
+</main>
+</body>
+</html>

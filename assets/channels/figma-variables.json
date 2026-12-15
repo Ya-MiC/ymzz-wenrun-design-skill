@@ -1,0 +1,421 @@
+{
+  "wenrun": {
+    "雲箋": {
+      "cloud-paper": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9725,
+            0.9647,
+            0.9373
+          ],
+          "hex": "#F8F6EF"
+        },
+        "$description": "雲箋·暖紙白 · tokens.css:13"
+      },
+      "cloud-sky": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7255,
+            0.8667,
+            0.9451
+          ],
+          "hex": "#B9DDF1"
+        },
+        "$description": "雲箋·淺天空藍 · tokens.css:14"
+      },
+      "cloud-pink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.8667,
+            0.9059
+          ],
+          "hex": "#F4DDE7"
+        },
+        "$description": "雲箋·荷花粉 · tokens.css:15"
+      },
+      "cloud-violet": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8039,
+            0.749,
+            0.8784
+          ],
+          "hex": "#CDBFE0"
+        },
+        "$description": "雲箋·淡紫 · tokens.css:16"
+      }
+    },
+    "陶土": {
+      "earth-oat": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098,
+            0.8902,
+            0.8
+          ],
+          "hex": "#E8E3CC"
+        },
+        "$description": "陶土·燕麥米 · tokens.css:25"
+      },
+      "earth-sage": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7176,
+            0.7843,
+            0.6588
+          ],
+          "hex": "#B7C8A8"
+        },
+        "$description": "陶土·鼠尾草綠 · tokens.css:26"
+      },
+      "earth-linen": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7961,
+            0.749,
+            0.6196
+          ],
+          "hex": "#CBBF9E"
+        },
+        "$description": "陶土·亞麻金 · tokens.css:27"
+      },
+      "earth-cocoa": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392,
+            0.5569,
+            0.4784
+          ],
+          "hex": "#A38E7A"
+        },
+        "$description": "陶土·可可棕 · tokens.css:28"
+      }
+    },
+    "暮靄": {
+      "dusk-paper": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.902,
+            0.8824,
+            0.8353
+          ],
+          "hex": "#E6E1D5"
+        },
+        "$description": "暮靄·紙 · tokens.css:19"
+      },
+      "dusk-blue": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4863,
+            0.6157,
+            0.7098
+          ],
+          "hex": "#7C9DB5"
+        },
+        "$description": "暮靄·藍 · tokens.css:20"
+      },
+      "dusk-pink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.702,
+            0.5804,
+            0.6392
+          ],
+          "hex": "#B394A3"
+        },
+        "$description": "暮靄·粉 · tokens.css:21"
+      },
+      "dusk-violet": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5765,
+            0.5294,
+            0.6235
+          ],
+          "hex": "#93879F"
+        },
+        "$description": "暮靄·紫 · tokens.css:22"
+      }
+    },
+    "暮林": {
+      "wood-oat": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.851,
+            0.8275,
+            0.7529
+          ],
+          "hex": "#D9D3C0"
+        },
+        "$description": "暮林·米 · tokens.css:33"
+      },
+      "wood-sage": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4941,
+            0.5569,
+            0.4353
+          ],
+          "hex": "#7E8E6F"
+        },
+        "$description": "暮林·綠 · tokens.css:34"
+      },
+      "wood-linen": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6196,
+            0.5647,
+            0.451
+          ],
+          "hex": "#9E9073"
+        },
+        "$description": "暮林·亞麻 · tokens.css:35"
+      },
+      "wood-cocoa": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4863,
+            0.4196,
+            0.349
+          ],
+          "hex": "#7C6B59"
+        },
+        "$description": "暮林·可可（填充） · tokens.css:36"
+      },
+      "wood-cocoa-text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6157,
+            0.5412,
+            0.4627
+          ],
+          "hex": "#9D8A76"
+        },
+        "$description": "暮林·可可文字（派生） · tokens.css:37"
+      }
+    },
+    "提案": {
+      "cloud-violet-deep": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4588,
+            0.3451,
+            0.6157
+          ],
+          "hex": "#75589D"
+        },
+        "$description": "深藤紫（提案·未鎖定） · tokens.css:43"
+      }
+    },
+    "中性": {
+      "ink-1": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2392,
+            0.2196,
+            0.2
+          ],
+          "hex": "#3D3833"
+        },
+        "$description": "墨一·正文 · tokens.css:47"
+      },
+      "ink-2": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4314,
+            0.4039,
+            0.3686
+          ],
+          "hex": "#6E675E"
+        },
+        "$description": "墨二·次要 · tokens.css:48"
+      },
+      "ink-3": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6118,
+            0.5804,
+            0.5412
+          ],
+          "hex": "#9C948A"
+        },
+        "$description": "墨三·佔位/禁用 · tokens.css:49"
+      },
+      "dark-bg-0": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.1059,
+            0.0863
+          ],
+          "hex": "#1F1B16"
+        },
+        "$description": "暗色暖黑底 · tokens.css:92"
+      },
+      "dark-bg-1": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1647,
+            0.1412,
+            0.1137
+          ],
+          "hex": "#2A241D"
+        },
+        "$description": "暗色面一 · tokens.css:93"
+      },
+      "dark-bg-2": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2078,
+            0.1804,
+            0.1451
+          ],
+          "hex": "#352E25"
+        },
+        "$description": "暗色面二 · tokens.css:94"
+      },
+      "dark-bg-3": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2588,
+            0.2275,
+            0.1843
+          ],
+          "hex": "#423A2F"
+        },
+        "$description": "暗色面三 · tokens.css:95"
+      },
+      "dark-ink-2": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.702,
+            0.6745,
+            0.6235
+          ],
+          "hex": "#B3AC9F"
+        },
+        "$description": "暗色次要文字 · tokens.css:97"
+      },
+      "dark-ink-3": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4784,
+            0.4471,
+            0.4078
+          ],
+          "hex": "#7A7268"
+        },
+        "$description": "暗色佔位 · tokens.css:98"
+      }
+    },
+    "loop 中性": {
+      "loop-ground-cloud": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9451,
+            0.9255,
+            0.8784
+          ],
+          "hex": "#F1ECE0"
+        },
+        "$description": "loop 淺底·雲箋 · loop style.css:1103"
+      },
+      "loop-paper-earth": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9451,
+            0.9255,
+            0.8627
+          ],
+          "hex": "#F1ECDC"
+        },
+        "$description": "loop 紙色·陶土 · loop style.css:1114"
+      },
+      "loop-ground-wood": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1843,
+            0.1647,
+            0.1333
+          ],
+          "hex": "#2F2A22"
+        },
+        "$description": "loop 暗底·暮林 · loop style.css:1130"
+      },
+      "loop-panel-wood": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2275,
+            0.2,
+            0.1608
+          ],
+          "hex": "#3A3329"
+        },
+        "$description": "loop 暗卡·暮林 · loop style.css:1130"
+      }
+    }
+  }
+}

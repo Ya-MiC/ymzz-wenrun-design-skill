@@ -1,6 +1,6 @@
 /* ============================================================
    晏銘湛箴 · wenrun web layer「loop editorial」v1
-   Source of the look: Ya-MiC/ymzz-loop, branch product, commit ed40e7e,
+   Source of the look: Ya-MiC/ymzz-loop, branch product, commit 030f69b (v1 used ed40e7e),
    site/style.css + site/app.js. Line numbers are in
    references/loop-editorial.md. This file is a DERIVED layer:
    - it does not replace or edit assets/tokens/tokens.css (verbatim, hashed);
@@ -250,3 +250,134 @@ bdi.num,.num-ltr{direction:ltr;unicode-bidi:isolate}           /* 版本號、�
 .le details>p,.le details>.ans{margin:0 0 round(nearest,var(--s4),4px)}
 }
 /* ===== end ludi 4px grid snap ===== */
+
+/* ======================================================================
+   v2 additions — source: Ya-MiC/ymzz-loop product@030f69b (site/style.css,
+   site/app.js, site/index.html, site/chrome.js). Line numbers are cited.
+   Derived layer, additive: tokens.css is not edited and no hue is added.
+   Hit-area decision (owner-approved scope, 2026-12-15): touch targets are at
+   least 44px; primary actions are at least 48px.
+   ====================================================================== */
+
+:root{
+  --le-hit-min:2.75rem;      /* 44px  觸控最小 */
+  --le-hit-primary:3rem;     /* 48px  主要動作 */
+  --le-wood-ground:#2F2A22;  /*【loop 實測】style.css:1130 暗色陶土（暮林）底 */
+  --le-wood-panel:#3A3329;   /*【loop 實測】style.css:1130 暗色陶土卡片 */
+}
+/* dark 暮林: loop style.css:1129-1134 */
+[data-theme="dark"][data-palette="earth"],[data-theme="dark"][data-palette="wood"]{
+  --le-ground:var(--le-wood-ground);
+  --le-paper:var(--le-wood-panel);
+  --le-panel:var(--le-wood-panel);
+}
+/* touch targets: 44 minimum everywhere in the layer */
+.le-nav .links a,.le-chip,.fold-tog{min-block-size:var(--le-hit-min)}
+.fold-tog{inline-size:var(--le-hit-min);block-size:var(--le-hit-min)}
+@media (pointer:coarse){.le-spy a{min-block-size:var(--le-hit-min)}}
+
+/* ---------- 7. 頂部欄工具：語言 / 色系 / 明暗（loop index.html:220-231；style.css:51-54）---------- */
+.le-tools{display:flex;align-items:center;gap:var(--s2);margin-inline-start:auto}
+.le-chip{display:inline-flex;align-items:center;gap:var(--s2);min-block-size:var(--le-hit-min);padding-inline:var(--s4);border:0;border-radius:99rem;
+  font:600 var(--t-xs)/var(--lh-snug) var(--le-f-body);background:color-mix(in srgb,var(--ink-1) 6%,transparent);color:var(--ink-1);cursor:pointer;
+  box-shadow:inset 0 0 0 1px var(--le-edge);transition:background .2s}
+.le-chip:hover{background:color-mix(in srgb,var(--ink-1) 11%,transparent)}
+.le-chip select{font:inherit;color:inherit;background:transparent;border:0;min-block-size:var(--le-hit-min);cursor:pointer}
+.le-chip select option{color:var(--ink-1);background:var(--le-panel)}
+.le-chip:focus-within,.le-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:48rem){.le-tools{order:3;inline-size:100%;justify-content:flex-end;flex-wrap:wrap}} /* loop style.css:1270 */
+
+/* ---------- 8. 頁尾（loop index.html:706-716；style.css:196-199、786、2633、2814、4376、4990）---------- */
+.le-foot{margin-block-start:var(--frame);margin-inline:auto;inline-size:var(--content-w);max-inline-size:var(--content-w);box-sizing:border-box;
+  padding:clamp(3rem,8vw,6rem) var(--pad) calc(6.25rem + env(safe-area-inset-bottom,0px));
+  border-radius:var(--R);background:var(--le-panel);box-shadow:var(--sh,0 .5rem 1.5rem rgba(61,56,51,.10));
+  text-align:center;color:var(--ink-2);font-size:var(--t-base)}
+.le-foot p{max-inline-size:var(--measure);margin-inline:auto}
+.le-foot .le-huge{font:400 var(--t-3xl)/var(--lh-tight) var(--le-f-display);letter-spacing:-.05em;color:var(--ink-1);margin:0 0 var(--s6);direction:ltr}
+.le-foot .le-huge span{color:var(--accent-warm)}
+.le-swatches{display:flex;justify-content:center;gap:var(--s2);margin:0 0 var(--s5);padding:0;list-style:none}
+.le-swatches li,.le-swatches span{display:block;inline-size:1.6rem;block-size:1.6rem;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--le-edge-strong)}
+.le-foot .le-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--s3);font:500 var(--t-xs)/var(--lh-snug) var(--le-f-body);letter-spacing:var(--tr-label);text-transform:uppercase}
+.le-foot .le-foot-links a{display:inline-flex;align-items:center;min-block-size:var(--le-hit-min);color:var(--ink-2)}
+.le-foot .small{font-size:var(--t-xs);color:var(--ink-2)}
+
+/* ---------- 9. 番茄鐘（loop index.html:239-270；style.css:5427-5507；app.js:85-290）---------- */
+.le-pomo-ui,.le-pomo-time,.le-pomo-mode{display:none}
+.le-dialp{position:relative}
+.le-pomo-fm{position:absolute;inset-block-start:var(--s3);inset-inline-end:var(--s3);z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
+  min-block-size:var(--le-hit-min);min-inline-size:var(--le-hit-min); /* loop 原值 2.5rem=40px，本層提到 44px */
+  padding:0 var(--s2);border:0;border-radius:99rem;background:color-mix(in srgb,var(--le-panel) 70%,transparent);color:var(--ink-2);
+  font:500 var(--t-xs)/1 var(--le-f-body);cursor:pointer;opacity:0;box-shadow:inset 0 0 0 1px var(--le-edge)}
+.le-dialp:hover .le-pomo-fm,.le-pomo-fm:focus-visible,.js.le-pomo-active .le-pomo-fm{opacity:1}
+@media (hover:none){.le-pomo-fm{opacity:.8}}
+.le-pomo-time{font:500 var(--t-4xl)/1 var(--le-f-display);letter-spacing:-.03em;font-variant-numeric:var(--num-feat);color:var(--ink-1)}
+.le-pomo-mode{color:var(--ink-2);font:600 var(--t-xs)/var(--lh-snug) var(--le-f-body);letter-spacing:var(--tr-label);text-transform:uppercase}
+.le-pomo-count{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s2);margin:0;color:var(--ink-2);font-size:var(--t-xs)}
+.le-pomo-count bdi{color:var(--ink-1);font-weight:600}
+.le-pomo-dots{display:inline-flex;gap:var(--s1)}
+.le-pomo-dots i{inline-size:.5rem;block-size:.5rem;border-radius:50%;background:color-mix(in srgb,var(--ink-1) 18%,transparent)}
+.le-pomo-dots i.on{background:var(--accent-warm)}
+.le-pomo-btns{display:flex;gap:var(--s2)}
+.le-pomo-btns button{flex:1 1 0;min-inline-size:0;min-block-size:var(--le-hit-min);display:inline-flex;align-items:center;justify-content:center;
+  padding-inline:var(--s2);border:0;border-radius:99rem;font:600 var(--t-base)/1.2 var(--le-f-body);cursor:pointer;
+  background:color-mix(in srgb,var(--le-panel) 70%,transparent);color:var(--ink-1);box-shadow:inset 0 0 0 1px var(--le-edge)}
+.le-pomo-btns button.primary{flex:1.6 1 0;min-block-size:var(--le-hit-primary);background:var(--ink-1);color:var(--le-paper)}
+[data-theme="dark"] .le-pomo-btns button.primary{background:var(--ink-1);color:var(--le-ground)}
+.le-pomo-set{margin:0}
+.le-pomo-set summary{cursor:pointer;color:var(--ink-2);font-size:var(--t-xs);min-block-size:var(--le-hit-min);display:flex;align-items:center;justify-content:center} /* loop 原值 2.5rem=40px */
+.le-pomo-form{display:grid;grid-template-columns:1fr auto;gap:var(--s2) var(--s3);align-items:center;font-size:var(--t-xs);color:var(--ink-1);padding-block:var(--s2)}
+.le-pomo-form input[type=number]{inline-size:4.5rem;min-block-size:var(--le-hit-min);padding:0 var(--s2);border:0;border-radius:var(--s2);
+  background:color-mix(in srgb,#fff 32%,var(--le-ground));color:var(--ink-1);font:inherit;box-shadow:inset 0 0 0 1px var(--le-edge);text-align:center}
+[data-theme="dark"] .le-pomo-form input[type=number]{background:color-mix(in srgb,#fff 18%,var(--le-ground))}
+.le-pomo-chk{grid-column:1/-1;display:flex;align-items:center;gap:var(--s2);min-block-size:var(--le-hit-min)}
+.le-pomo-chk input{inline-size:1.25rem;block-size:1.25rem;accent-color:var(--ink-1)}
+.le-pomo-hint{display:none;margin:0;text-align:center;color:var(--ink-2);font-size:var(--t-xs)}
+.le-dial .pomo-arc{fill:none;stroke:url(#arcg);stroke-width:5;stroke-linecap:round}
+.le-dial.is-break .pomo-arc{stroke:var(--accent-warm)}
+.le-dial[data-phase=long] .pomo-arc{stroke:var(--accent-soft)}
+/* compact layout: phones, running pomodoro, touch landscape (loop style.css:5455-5485) */
+.js .le-dialp.le-pomo-show .le-dial .clock,.js.le-pomo-active .le-dialp .le-dial .clock{font-size:var(--t-base)}
+.js .le-dialp.le-pomo-show .le-pomo-time,.js.le-pomo-active .le-dialp .le-pomo-time,
+.js .le-dialp.le-pomo-show .le-pomo-mode,.js.le-pomo-active .le-dialp .le-pomo-mode{display:block}
+.js .le-dialp.le-pomo-show .le-pomo-ui,.js.le-pomo-active .le-dialp .le-pomo-ui{display:flex;flex-direction:column;gap:var(--s2);inline-size:min(100%,26rem)}
+@media (max-width:48rem){
+  .js .le-dialp .le-dial .clock{font-size:var(--t-base)}
+  .js .le-dialp .le-pomo-time,.js .le-dialp .le-pomo-mode{display:block}
+  .js .le-dialp .le-pomo-ui{display:flex;flex-direction:column;gap:var(--s2);inline-size:min(100%,26rem)}
+}
+/* focus mode: only the dial panel is visible (loop style.css:5486-5496) */
+.js.le-focus-mode{overflow:hidden}
+.js.le-focus-mode body>*{visibility:hidden}
+.js.le-focus-mode .le-dialp,.js.le-focus-mode .le-dialp *{visibility:visible}
+.js.le-focus-mode .le-dialp{position:fixed;inset:0;z-index:2147483000;inline-size:100%;block-size:100dvh;margin:0;border-radius:0;box-shadow:none;overflow:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--s4);padding:var(--s8) var(--s5) var(--s6);background:var(--le-ground)}
+.js.le-focus-mode .le-dialp>.label,.js.le-focus-mode .le-dialp .le-clock-text{display:none}
+.js.le-focus-mode .le-dialp .le-dial{inline-size:min(100%,56vh,30rem);margin-block-start:auto}
+.js.le-focus-mode .le-dialp .le-pomo-time,.js.le-focus-mode .le-dialp .le-pomo-mode{display:block}
+.js.le-focus-mode .le-dialp .le-pomo-ui{margin-block-end:auto;display:flex;flex-direction:column;gap:var(--s2);inline-size:min(100%,26rem)}
+.js.le-focus-mode .le-dialp .le-pomo-hint{display:block}
+.js.le-focus-mode .le-dialp .le-pomo-fm{opacity:1;position:fixed}
+@media (hover:none){.js.le-focus-mode .le-dialp .le-pomo-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.le-chip,.le-pomo-fm{transition:none}}
+
+/* ---------- 10. 漢字排版：簡體與繁體並列（見 references/cjk-typography.md）---------- */
+/* The stack is re-applied as font-family on the language element itself. A custom
+   property changed on a nested [lang] element does not reach text whose
+   font-family was already computed on an ancestor (for example a zh-Hans block
+   inside a zh-Hant page). Found by CDP check on samples/cjk/wenrun-cjk-web.html. */
+:lang(zh-Hans),:lang(zh-CN),:lang(zh-SG){
+  --le-f-body:"Inter","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Noto Sans TC","Noto Sans KR",system-ui,sans-serif;
+  font-family:var(--le-f-body);
+  --le-f-display:var(--le-f-body); /* --le-f-display resolves var() where declared; restate it */
+}
+:lang(zh-Hant),:lang(zh-TW),:lang(zh-HK),:lang(zh-MO){
+  --le-f-body:"Inter","Noto Sans TC","Source Han Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans SC","Noto Sans HK",system-ui,sans-serif;
+  font-family:var(--le-f-body);
+  --le-f-display:var(--le-f-body);
+}
+/* Code keeps the mono face even inside a language block. */
+:lang(zh) code,:lang(zh) kbd,:lang(zh) samp,:lang(zh) pre{font-family:var(--le-f-code, "JetBrains Mono", ui-monospace, monospace)}
+:lang(zh-Hans),:lang(zh-CN),:lang(zh-SG),:lang(zh-Hant),:lang(zh-TW),:lang(zh-HK){
+  --lh-tight:1.25;--lh-snug:1.5;--lh-body:1.85;--tr-display:0;--tr-label:.02em; /* loop style.css:306 */
+  line-break:strict; /* 避頭尾 */
+}

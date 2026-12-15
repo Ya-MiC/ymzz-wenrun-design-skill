@@ -30,7 +30,7 @@ LOOP_SCALE = {
 }
 LADDER_PX = {'--t-xs': (12, 13), '--t-base': (16, 17), '--t-lg': (20, 21), '--t-xl': (24, 28), '--t-2xl': (28, 40), '--t-3xl': (36, 64), '--t-4xl': (44, 88)}
 # Neutrals measured in ymzz-loop that are not in tokens.css. Not brand colors.
-LOOP_NEUTRALS = {"F1ECE0", "F1ECDC", "FFF", "000"}  # 000 only in mask-image alpha
+LOOP_NEUTRALS = {"F1ECE0", "F1ECDC", "2F2A22", "3A3329", "FFF", "000"}  # 2F2A22/3A3329: loop dark earth neutrals, style.css:1130  # 000 only in mask-image alpha
 
 
 def decl(name: str) -> str:

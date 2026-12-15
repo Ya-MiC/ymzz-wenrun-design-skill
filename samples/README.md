@@ -11,3 +11,7 @@
 只使用雲箋四色、墨色，以及推導出來的卡片實色 `#FCFCF9` 和線 `#E9E7E0`。深藤紫沒有用。主題字型寫的是 Noto Sans SC。電腦沒有這套字時，程式會換成別的字，那不是另一個指定字型。
 
 重新產生：`python3 scripts/build_office_samples.py`
+
+## 簡體與繁體樣本（v2）
+
+`cjk/` 內有簡體 `wenrun-cjk-zh-Hans.{pptx,docx,xlsx}` 與繁體 `wenrun-cjk-zh-Hant.{pptx,docx,xlsx}`，以及並列的網頁樣本 `cjk/wenrun-cjk-web.html`。規範見 `references/cjk-typography.md`。重新產生：`python3 scripts/build_cjk_office_samples.py`。

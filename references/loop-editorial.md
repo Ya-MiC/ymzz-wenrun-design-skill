@@ -196,3 +196,61 @@
 - 沒有在 Windows、macOS、iOS、Android 實機確認中文標題的實際字形。
 - `#F1ECE0`、`#F1ECDC`、`#2F2A22`、`#3A3329` 是 loop 用的中性色，不在原始白皮書內；它們沒有被升級成鎖定色。
 - 錶盤沒有秒針、沒有刻度數字，這是設計選擇，不是遺漏。
+
+## 10. v2：對齊 ymzz-loop product@030f69b（2026-12-15）
+
+第 2 節記錄的是 v1 來源 `ed40e7e`（2026-11-29）。v2 把網頁層更新到 `product@030f69b`，新增的樣式在 `loop-editorial.css` 的「v2 additions」段，行為在 `loop-editorial.js` 的 v2 段。`tokens.css` 沒有改，也沒有新增色相。
+
+### 10.1 頂部控制
+
+- 語言、配色（雲箋／陶土）、明暗三個控制，樣式 `.le-tools`、`.le-chip`。手機寬度 ≤48rem 時控制列換到下一行靠右（loop `site/style.css:1270`）。
+- 偏好存在 localStorage，鍵名與 loop 相同：`ymzz:lang`、`ymzz:palette`、`ymzz:theme`（loop `site/chrome.js:8-9`）。
+- 切換明暗時，若瀏覽器支援且未要求減少動態，使用 View Transition（loop `site/app.js:350`、`site/chrome.js:74`）。
+- 切換語言時要同時更新 `<html lang>`，簡體與繁體的字體堆疊才會跟著換。見 `references/cjk-typography.md`。
+
+### 10.2 配色
+
+| 狀態 | 底色 ground | 紙面／面板 | 來源 |
+|---|---|---|---|
+| 淺色 雲箋 | `#F1ECE0` | `#F8F6EF` | loop `site/style.css:1103` |
+| 淺色 陶土 | `#E8E3CC` | `#F1ECDC` | loop `site/style.css:1114` |
+| 暗色 雲箋（暮靄） | `#2A241D` | `#352E25` | loop `site/style.css:1121` |
+| 暗色 陶土（暮林） | `#2F2A22` | `#3A3329` | loop `site/style.css:1130` |
+
+loop 雲箋主按鈕用 `#8F78B8`（`site/style.css:1109`）。本層**不採用**這個紫，維持原本的墨色主按鈕。
+
+### 10.3 番茄鐘
+
+來源：loop `site/index.html:239-270`、`site/app.js:85-290`、`site/style.css:5427-5507`。
+
+- 錶盤上顯示 `25:00`，字級 `--t-4xl`，等寬數字；外圈是進度弧（`site/style.css:5451`）。
+- 預設 25 分鐘專注、5 分鐘短休息、15 分鐘長休息，每 4 個專注後長休息；可在設定裡調整。
+- 專注模式：按 P、開啟 `#focus`、或點錶盤上的展開鈕；Esc 離開。Space 開始／暫停，R 重設（loop `site/index.html:205`）。
+- 狀態只存在瀏覽器 localStorage。本層用 `wenrun:pomo`、`wenrun:pomoCfg`。
+- 本層是簡化移植：沒有提示音與通知；一段結束後不會自動開始下一段。
+- 以實際結束時間計算，分頁在背景時仍準確。
+
+### 10.4 頁尾
+
+來源：loop `site/index.html:706-716`、`site/style.css:196-199`、`786`、`2814`、`4990`。
+
+- 圓角面板，置中。
+- 大字標 `--t-3xl`（loop 最後生效的規則是 `site/style.css:4990`，把 `.huge` 設為 `--t-3xl`）。
+- 八個色點，順序見 `references/channels.md` 第 1 節。
+- 一行連結，連結高度至少 44px。
+
+### 10.5 觸控尺寸
+
+決定：**觸控目標最小 44px，主要動作最小 48px。** `--le-hit-min: 2.75rem`，`--le-hit-primary: 3rem`。
+
+已知偏差：loop 的番茄鐘展開鈕、設定摘要、數字輸入、勾選列是 `min-block-size: 2.5rem`（40px）（`site/style.css:5429`、`5444`、`5446`、`5447`）。本層把它們提到 44px，主要按鈕（開始）48px。這是本層與 loop 的差異，不是 loop 的規則。
+
+demo 在 390px 寬的量測：語言等控制片 44px，開始 48px，跳過／重設 48px，設定摘要 44px，專注鈕 44px。
+
+### 10.6 390px 導覽換行
+
+在 390px 寬觀察到 loop 的頂部導覽控制會換行。這是觀察到的現象，不是設計規則。新頁面在窄螢幕要檢查導覽是否擁擠。
+
+### 10.7 漢字
+
+簡體與繁體各自的字體堆疊、`lang`、標點與避頭尾，見 `references/cjk-typography.md`。
