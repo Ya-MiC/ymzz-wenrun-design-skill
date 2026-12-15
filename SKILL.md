@@ -59,6 +59,7 @@ Follow this order when sources disagree. Do not collapse a disagreement into one
 12a. For any deliverable that contains Chinese, follow `references/cjk-typography.md`. Simplified Chinese (zh-Hans / zh-CN) and Traditional Chinese (zh-Hant / zh-TW) are equal. Use the SC stack and SC Office east-asian font for Simplified, and the TC stack and TC Office east-asian font for Traditional. Set the `lang` attribute to match the text.
 12b. For Photoshop, Illustrator, Figma, Blender, Sculta 3D, video, or social covers, follow `references/channels.md` and use the generated files in `assets/channels/`. Do not invent colours; every value there comes from the tokens or loop.
 12c. Agents start at `AGENTS.md`, which maps each deliverable to the file to read.
+12d. For size, line height, letter spacing, and paragraph spacing by scenario (web, PPT, Excel, Word, social covers), read `references/typography-recommendations.md`. It is a recommendation layer: existing tokens and specs win, and derived values are marked 建議值. Sans-serif for Chinese and Latin; check its licence table before using a font, icon, or illustration.
 13. If a needed value is not in the source, stop and name the gap. Do not fill it with a default blue, a new status red, an unstated retry count, or an unstated size.
 
 ## Hard rules
@@ -95,6 +96,7 @@ Follow this order when sources disagree. Do not collapse a disagreement into one
 | `references/backend-contracts.md` | Sourced error and task rules, then derived payloads. Not a color theme. |
 | `references/office-derivations.md` | Word, PowerPoint, and Excel. Derived. |
 | `references/cjk-typography.md` | Chinese typography for zh-Hans and zh-Hant as equals: lang, font stacks, licences, sizes, punctuation placement, 避頭尾, Office east-asian fonts, samples. |
+| `references/typography-recommendations.md` | Per-scenario typography recommendations for zh-Hans, zh-Hant, and Latin, with sources and grades, reconciliation with tokens, serif exceptions, and the allowed-asset licence table. |
 | `references/channels.md` | Photoshop/Illustrator, Figma, Blender, Sculta, video, social sizes, Office cross-links. |
 | `assets/channels/` | Generated palette, ASE/ACO swatches, Figma variables, Blender and Sculta palette scripts. |
 | `samples/cjk/` | zh-Hans and zh-Hant web, PPTX, DOCX, XLSX samples. |

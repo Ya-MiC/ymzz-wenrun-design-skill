@@ -31,3 +31,7 @@ The user authorized an MIT publication of their wenrun design skill. Verbatim to
 The v7.1 third-party note thanks Ludi-Herry/b-end-design-system-skill (MIT, Copyright (c) 2026 Ludi) for the shape of a skill plus reference files. This package does not copy that skill's rules.
 
 Emil Kowalski's skills repository is MIT, Copyright (c) Emil Kowalski. It is not vendored here.
+
+## Allowed-asset guidance (2026-12-15)
+
+Recommendations and the full table are in `references/typography-recommendations.md` section 10. OFL-1.1, Apache-2.0, MIT, and ISC are treated as safe with their notice requirements. Flagged for a separate licence read before use: HarmonyOS Sans and MiSans (custom licences), LXGW Neo XiHei (IPA Font License 1.0), Remix Icon (custom licence since January 2026), unDraw (custom licence), and CC0 illustrations such as Open Peeps and Open Doodles (not one of the four licences; record the source). No font, icon, or illustration files are shipped by this package.

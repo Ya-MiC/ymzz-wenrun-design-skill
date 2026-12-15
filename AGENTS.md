@@ -16,6 +16,7 @@
 | 前端行為、狀態、無障礙 | `references/frontend.md`、`references/interaction-and-states.md` | |
 | 後端契約 | `references/backend-contracts.md` | |
 | 中文排版（簡體與繁體） | `references/cjk-typography.md` | `samples/cjk/` |
+| 分場景排版推薦（字級、行高、字距、段距；授權） | `references/typography-recommendations.md` | 既有 token 與規範優先 |
 | Word、PowerPoint、Excel | `references/office-derivations.md` 與 `references/cjk-typography.md` 第 6 節 | `scripts/build_cjk_office_samples.py`、`samples/cjk/` |
 | Photoshop、Illustrator、Figma、Blender、Sculta、影片、社群封面 | `references/channels.md` | `assets/channels/` |
 | 顏色與對比 | `references/color-and-contrast.md`、`references/contrast-check.md` | `assets/channels/palette-table.md` |

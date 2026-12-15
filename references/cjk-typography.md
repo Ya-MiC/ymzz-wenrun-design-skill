@@ -168,3 +168,7 @@ OFL 允許商業使用、嵌入與再散布，但不得單獨出售字型檔；�
 - Windows、macOS、iOS、Android 實機上的字形與備援字。
 - Microsoft Office（Windows／Mac）開啟樣本時的字型替換與避頭尾。
 - PingFang、Microsoft YaHei、Microsoft JhengHei 的標點位置（本機沒有這些字型）。
+
+## 10. 分場景尺寸
+
+各場合的字級、行高、字距、段距建議，以及素材授權表，見 `references/typography-recommendations.md`。本檔的字形、字體堆疊、標點與 Office 東亞字型規則優先。
